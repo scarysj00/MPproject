@@ -1,0 +1,18 @@
+{
+    "name": "Platform.Android",
+    "rootNamespace": "",
+    "references": [
+        "GUID:a15cb281cfb003743be723c8418e0818"
+    ],
+    "includePlatforms": [
+        "Android"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
