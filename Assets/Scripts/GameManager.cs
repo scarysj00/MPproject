@@ -12,14 +12,23 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        score = PlayerPrefs.GetInt(ScoreKey, 0);   // 지난 점수 복원
+        int.TryParse(PlatformServiceFactory.Get().LoadString(ScoreKey, "0"), out score);   // 지난 점수 복원
         RefreshUI();
+    }
+    void Start()
+    {
+        var service = PlatformServiceFactory.Get();
+        service.ShowMessage(service.PlatformName + "에서 실행 중");
     }
 
     public void AddScore(int amount)
     {
         score += amount;
         RefreshUI();
+    }
+    public void ShareScore()
+    {
+        PlatformServiceFactory.Get().Share("내 점수: " + score);
     }
 
     void RefreshUI()
@@ -43,8 +52,7 @@ public class GameManager : MonoBehaviour
 
     void Save()
     {
-        PlayerPrefs.SetInt(ScoreKey, score);
-        PlayerPrefs.Save();
+        PlatformServiceFactory.Get().SaveString(ScoreKey, score.ToString());
         Debug.Log("저장됨: " + score);
     }
 }

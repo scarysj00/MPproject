@@ -8,6 +8,7 @@ public class ItemPickup : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            PlatformServiceFactory.Get().Vibrate(30);
             GameManager.Instance.AddScore(value);
             Destroy(gameObject);
         }
